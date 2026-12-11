@@ -1,0 +1,1000 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TV World | Premium TV Store</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#fff8f2;
+color:#29213d;
+}
+
+.navbar{
+background:linear-gradient(100deg,#43116d,#174b9b,#087e91);
+padding:17px 5%;
+}
+
+.navbar-brand{
+font-size:27px;
+font-weight:800;
+color:white!important;
+}
+
+.navbar-brand span{color:#ffce55}
+
+.nav-link{
+color:white!important;
+font-weight:600;
+margin:0 7px;
+}
+
+.nav-link:hover{color:#ffcf70!important}
+
+.btn-main{
+background:linear-gradient(110deg,#ff7b36,#f02c8b);
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:30px;
+font-weight:bold;
+}
+
+.btn-main:hover{
+background:linear-gradient(110deg,#e944a5,#7636c8);
+color:white;
+}
+
+.page{display:none;min-height:80vh}
+.page.active{display:block}
+
+.hero{
+min-height:590px;
+background:
+linear-gradient(90deg,rgba(39,12,75,.94),rgba(9,83,133,.55)),
+url('https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=1800') center/cover;
+display:flex;
+align-items:center;
+color:white;
+padding:70px 9%;
+}
+
+.hero h1{
+font-size:clamp(40px,6vw,68px);
+font-weight:900;
+}
+
+.hero h1 span{color:#ffcf55}
+
+.hero p{
+font-size:18px;
+max-width:550px;
+line-height:1.8;
+}
+
+.section-title{
+text-align:center;
+font-weight:900;
+font-size:36px;
+margin-bottom:12px;
+color:#542078;
+}
+
+.section-sub{
+text-align:center;
+color:#77708b;
+margin-bottom:40px;
+}
+
+.section-padding{padding:75px 7%}
+
+.tv-card{
+background:white;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 8px 25px rgba(100,45,130,.12);
+transition:.35s;
+height:100%;
+border-bottom:4px solid #ff8a52;
+}
+
+.tv-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 35px rgba(100,45,130,.2);
+}
+
+.tv-card img{
+width:100%;
+height:225px;
+object-fit:cover;
+background:#eee5ff;
+}
+
+.tv-info{padding:22px}
+.tv-info h5{font-weight:800;color:#35204e}
+
+.brand-tag{
+color:#e34a8c;
+font-weight:bold;
+font-size:13px;
+text-transform:uppercase;
+}
+
+.price{
+font-size:22px;
+font-weight:900;
+color:#098f87;
+}
+
+.old-price{
+text-decoration:line-through;
+color:#999;
+font-size:14px;
+margin-left:7px;
+}
+
+.brand-box{
+background:linear-gradient(140deg,#542078,#1768aa,#078d91);
+color:white;
+padding:35px 15px;
+text-align:center;
+border-radius:15px;
+transition:.3s;
+height:100%;
+}
+
+.brand-box:nth-child(2n){
+background:linear-gradient(140deg,#e34a8c,#f18b43);
+}
+
+.brand-box:hover{
+transform:scale(1.04);
+filter:brightness(1.12);
+}
+
+.brand-box h3{
+font-size:23px;
+font-weight:900;
+}
+
+.brand-box i{
+font-size:35px;
+margin-bottom:15px;
+display:block;
+}
+
+.feature-box{
+padding:30px;
+background:white;
+border-radius:15px;
+text-align:center;
+height:100%;
+box-shadow:0 5px 20px rgba(100,45,130,.09);
+border-top:4px solid #8d55d9;
+}
+
+.feature-box:nth-child(2){
+border-color:#ff8b46;
+}
+
+.feature-box:nth-child(3){
+border-color:#08a99c;
+}
+
+.feature-box:nth-child(4){
+border-color:#e34a8c;
+}
+
+.feature-box i{
+font-size:40px;
+color:#8d55d9;
+}
+
+.banner{
+background:linear-gradient(120deg,#552078,#246bc0,#0b9c9b,#e54f8c);
+color:white;
+padding:65px 30px;
+border-radius:20px;
+}
+
+.inner-hero{
+background:linear-gradient(110deg,#542078,#286bb7,#079c9b,#e64b91);
+padding:85px 20px;
+color:white;
+text-align:center;
+}
+
+.inner-hero h1{
+font-size:45px;
+font-weight:900;
+}
+
+.form-container{
+max-width:480px;
+margin:65px auto;
+padding:40px;
+background:white;
+border-radius:20px;
+box-shadow:0 10px 35px rgba(100,45,130,.15);
+border-top:5px solid #e34a8c;
+}
+
+.form-control{
+padding:13px;
+border-radius:10px;
+margin-bottom:17px;
+border:1px solid #d9c7ed;
+}
+
+.form-control:focus{
+border-color:#9b54d8;
+box-shadow:0 0 0 .2rem rgba(155,84,216,.15);
+}
+
+.form-container h2{
+font-weight:900;
+text-align:center;
+margin-bottom:10px;
+color:#542078;
+}
+
+.form-container p{
+text-align:center;
+color:#777;
+}
+
+footer{
+background:linear-gradient(110deg,#281044,#263f85,#086d78);
+color:white;
+padding:55px 7% 20px;
+}
+
+footer h4{font-weight:800}
+footer a{
+color:#e3d8f5;
+text-decoration:none;
+display:block;
+margin:10px 0;
+cursor:pointer;
+}
+
+footer a:hover{color:#ffca55}
+
+footer .social i{
+font-size:23px;
+margin-right:15px;
+color:#ffb74e;
+}
+
+.table thead{
+background:#542078;
+color:white;
+}
+
+.table th,.table td{padding:16px}
+
+.table tbody tr:nth-child(even){
+background:#f5eaff;
+}
+
+.about-img{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:20px;
+border:5px solid #e9c7ff;
+}
+
+.contact-box{
+padding:30px;
+background:white;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(100,45,130,.09);
+height:100%;
+border-bottom:4px solid #10a99c;
+}
+
+@media(max-width:768px){
+.hero{min-height:500px;padding:50px 7%}
+.hero h1{font-size:43px}
+.section-title{font-size:29px}
+.inner-hero h1{font-size:35px}
+.form-container{margin:35px 15px}
+
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container-fluid">
+
+<a class="navbar-brand" href="#home" onclick="showPage('home')">
+<i class="bi bi-tv"></i> TV<span>WORLD</span>
+</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<li class="nav-item"><a class="nav-link" href="#home" onclick="showPage('home')">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#products" onclick="showPage('products')">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="#brands" onclick="showPage('brands')">Brands</a></li>
+<li class="nav-item"><a class="nav-link" href="#deals" onclick="showPage('deals')">Deals</a></li>
+<li class="nav-item"><a class="nav-link" href="#about" onclick="showPage('about')">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact" onclick="showPage('contact')">Contact</a></li>
+<li class="nav-item ms-lg-2">
+<a class="btn btn-outline-info rounded-pill px-4" href="#login" onclick="showPage('login')">Login</a>
+</li>
+<li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+<a class="btn btn-main" href="#signup" onclick="showPage('signup')">Sign Up</a>
+</li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+
+<section class="hero">
+<div data-aos="fade-right">
+<p class="text-info fw-bold">WELCOME TO TV WORLD</p>
+<h1>Experience The<br><span>Future Of Vision</span></h1>
+<p>Discover the world's leading television brands. Experience breathtaking 4K, OLED, QLED and Smart TV technology.</p>
+<button class="btn-main" onclick="showPage('products')">Explore TVs <i class="bi bi-arrow-right"></i></button>
+<button class="btn btn-outline-light rounded-pill px-4 ms-2" onclick="showPage('brands')">Our Brands</button>
+</div>
+</section>
+
+<section class="section-padding">
+<h2 class="section-title">Featured Televisions</h2>
+<p class="section-sub">Explore our premium television collection</p>
+
+<div class="row g-4">
+
+<div class="col-lg-4 col-md-6" data-aos="fade-up">
+<div class="tv-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLf6flQgTN-L-Hi411k8TL8T8yGiiLSRJ1d-8MFt5mQQ&s=10" alt="Samsung smart television">
+<div class="tv-info">
+<span class="brand-tag">Samsung</span>
+<h5>Samsung Crystal 4K Smart TV</h5>
+<p>Ultra HD | Smart Hub | HDR</p>
+<div class="price">₹42,999</div>
+<button class="btn-main mt-3" onclick="showPage('products')">View Details</button>
+</div>
+</div>
+</div>
+
+<div class="col-lg-4 col-md-6" data-aos="fade-up">
+<div class="tv-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUFhgfdaiJHJeDfUI-bAx6wI7UPVYHMZkmt728-SSjWg&s=10" alt="LG television">
+<div class="tv-info">
+<span class="brand-tag">LG</span>
+<h5>LG OLED evo Smart TV</h5>
+<p>OLED | Dolby Vision | AI Sound</p>
+<div class="price">₹89,999</div>
+<button class="btn-main mt-3" onclick="showPage('products')">View Details</button>
+</div>
+</div>
+</div>
+
+<div class="col-lg-4 col-md-6" data-aos="fade-up">
+<div class="tv-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKaFTQFkQQDNCPVCN1fsCkr3PkzksOmGEGLit-zoV6BQ&s=10" alt="Sony television">
+<div class="tv-info">
+<span class="brand-tag">Sony</span>
+<h5>Sony Bravia 4K Google TV</h5>
+<p>4K HDR | Google TV | Acoustic Audio</p>
+<div class="price">₹74,999</div>
+<button class="btn-main mt-3" onclick="showPage('products')">View Details</button>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section-padding bg-white">
+<h2 class="section-title">Why Choose TV World?</h2>
+<p class="section-sub">Everything you need for a perfect entertainment experience</p>
+
+<div class="row g-4">
+<div class="col-md-3" data-aos="zoom-in">
+<div class="feature-box">
+<i class="bi bi-patch-check"></i>
+<h5 class="mt-3">Genuine Brands</h5>
+<p>Explore TVs from trusted global manufacturers.</p>
+</div>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+<div class="feature-box">
+<i class="bi bi-truck"></i>
+<h5 class="mt-3">Fast Delivery</h5>
+<p>Convenient delivery to your doorstep.</p>
+</div>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+<div class="feature-box">
+<i class="bi bi-shield-check"></i>
+<h5 class="mt-3">Warranty Support</h5>
+<p>Manufacturer warranty on eligible products.</p>
+</div>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+<div class="feature-box">
+<i class="bi bi-headset"></i>
+<h5 class="mt-3">Customer Care</h5>
+<p>Friendly assistance for your TV shopping.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section-padding">
+<div class="banner text-center" data-aos="zoom-in">
+<h2 class="fw-bold">Upgrade Your Entertainment Today!</h2>
+<p>Find your favourite television at TV World.</p>
+<button class="btn-main" onclick="showPage('products')">Shop Now</button>
+</div>
+</section>
+
+</div>
+
+<!-- PRODUCTS PAGE -->
+<div id="products" class="page">
+
+<section class="inner-hero">
+<h1>Our Television Collection</h1>
+<p>Discover premium smart TVs from world-famous brands</p>
+</section>
+
+<section class="section-padding">
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="tv-card">
+<img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=700" alt="Samsung television">
+<div class="tv-info">
+<span class="brand-tag">Samsung</span>
+<h5>Samsung Neo QLED 4K</h5>
+<p>65 inch | Quantum Matrix | Smart TV</p>
+<div class="price">₹1,19,999</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="tv-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhTf7QlrjZanmHRx3Mdv-Ou_hRcypbtWYh1pirgRhdAQ&s=10" alt="LG television">
+<div class="tv-info">
+<span class="brand-tag">LG</span>
+<h5>LG OLED C Series</h5>
+<p>55 inch | OLED | Dolby Atmos</p>
+<div class="price">₹1,09,999</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="tv-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbuNzrjmM3gw8tiaulz6ViOLB8kopnaU1YPJ6kvwtPtw&s=10" alt="Sony television">
+<div class="tv-info">
+<span class="brand-tag">Sony</span>
+<h5>Sony Bravia XR</h5>
+<p>65 inch | 4K HDR | Google TV</p>
+<div class="price">₹1,39,999</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="tv-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_Y5jcKxG_Xta7OIREx8mvJi6DGWox9bER-SRd1Y4M7A&s=10" alt="TCL television">
+<div class="tv-info">
+<span class="brand-tag">TCL</span>
+<h5>TCL QLED Smart TV</h5>
+<p>55 inch | QLED | 4K UHD</p>
+<div class="price">₹49,999</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="tv-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZD4FNnaqFtplk8kgbGjjIMxomJsDagJG8QdqGrjtTOg&s=10" alt="Hisense television">
+<div class="tv-info">
+<span class="brand-tag">Hisense</span>
+<h5>Hisense ULED 4K</h5>
+<p>65 inch | ULED | Dolby Vision</p>
+<div class="price">₹69,999</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="tv-card">
+<img src="https://images.unsplash.com/photo-1461151304267-38535e780c79?w=700" alt="Panasonic television">
+<div class="tv-info">
+<span class="brand-tag">Panasonic</span>
+<h5>Panasonic 4K LED TV</h5>
+<p>50 inch | 4K | Smart Features</p>
+<div class="price">₹44,999</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="tv-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWF6t7dh9Y4nDTwBMYeklkCwwH4w-Cg7Xx5vcwVCQc6A&s=10" alt="Xiaomi television">
+<div class="tv-info">
+<span class="brand-tag">Xiaomi</span>
+<h5>Xiaomi X Pro QLED</h5>
+<p>55 inch | QLED | Google TV</p>
+<div class="price">₹39,999</div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section-padding bg-white">
+<h2 class="section-title">TV Specification Comparison</h2>
+<p class="section-sub">Compare popular television brands</p>
+
+<div class="table-responsive">
+<table class="table table-bordered text-center align-middle">
+<thead>
+<tr>
+<th>Brand</th>
+<th>Technology</th>
+<th>Resolution</th>
+<th>Smart TV</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Samsung</td><td>QLED / OLED</td><td>4K / 8K</td><td>Yes</td></tr>
+<tr><td>LG</td><td>OLED / LED</td><td>4K / 8K</td><td>Yes</td></tr>
+<tr><td>Sony</td><td>LED / OLED</td><td>4K / 8K</td><td>Yes</td></tr>
+<tr><td>TCL</td><td>QLED / Mini LED</td><td>4K</td><td>Yes</td></tr>
+<tr><td>Hisense</td><td>ULED / QLED</td><td>4K / 8K</td><td>Yes</td></tr>
+<tr><td>Panasonic</td><td>LED / OLED</td><td>4K</td><td>Yes</td></tr>
+<tr><td>Xiaomi</td><td>QLED / LED</td><td>4K</td><td>Yes</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</div>
+
+<!-- BRANDS PAGE -->
+<div id="brands" class="page">
+
+<section class="inner-hero">
+<h1>World's Leading TV Brands</h1>
+<p>Choose your favourite television manufacturer</p>
+</section>
+
+<section class="section-padding">
+<div class="row g-4">
+
+<div class="col-md-3 col-6"><div class="brand-box"><i class="bi bi-display"></i><h3>Samsung</h3><p>Innovation in every pixel</p></div></div>
+<div class="col-md-3 col-6"><div class="brand-box"><i class="bi bi-tv"></i><h3>LG</h3><p>Life's Good</p></div></div>
+<div class="col-md-3 col-6"><div class="brand-box"><i class="bi bi-badge-4k"></i><h3>Sony</h3><p>Experience excellence</p></div></div>
+<div class="col-md-3 col-6"><div class="brand-box"><i class="bi bi-camera-video"></i><h3>TCL</h3><p>Inspire greatness</p></div></div>
+<div class="col-md-3 col-6"><div class="brand-box"><i class="bi bi-aspect-ratio"></i><h3>Hisense</h3><p>See the incredible</p></div></div>
+<div class="col-md-3 col-6"><div class="brand-box"><i class="bi bi-broadcast"></i><h3>Panasonic</h3><p>Ideas for life</p></div></div>
+<div class="col-md-3 col-6"><div class="brand-box"><i class="bi bi-grid"></i><h3>Xiaomi</h3><p>Innovation for everyone</p></div></div>
+
+</div>
+</section>
+</div>
+
+<!-- DEALS PAGE -->
+<div id="deals" class="page">
+
+<section class="inner-hero">
+<h1>Exclusive TV Deals</h1>
+<p>Discover exciting offers on selected television models</p>
+</section>
+
+<section class="section-padding">
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="tv-card">
+<img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=700" alt="Samsung TV deal">
+<div class="tv-info">
+<span class="badge bg-danger">Special Offer</span>
+<h5>Samsung Smart TV</h5>
+<p>Selected 4K models</p>
+<div class="price">₹42,999 <span class="old-price">₹54,999</span></div>
+<p class="text-success">Save ₹12,000</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="tv-card">
+<img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=700" alt="LG TV deal">
+<div class="tv-info">
+<span class="badge bg-danger">Special Offer</span>
+<h5>LG OLED Television</h5>
+<p>Selected OLED models</p>
+<div class="price">₹89,999 <span class="old-price">₹99,999</span></div>
+<p class="text-success">Save ₹10,000</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="tv-card">
+<img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=700" alt="Sony TV deal">
+<div class="tv-info">
+<span class="badge bg-danger">Special Offer</span>
+<h5>Sony Bravia TV</h5>
+<p>Selected Bravia models</p>
+<div class="price">₹74,999 <span class="old-price">₹84,999</span></div>
+<p class="text-success">Save ₹10,000</p>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="about" class="page">
+
+<section class="inner-hero">
+<h1>About TV World</h1>
+<p>Your destination for premium television experiences</p>
+</section>
+
+<section class="section-padding">
+<div class="row align-items-center g-5">
+<div class="col-md-6" data-aos="fade-right">
+<img class="about-img" src="https://images.unsplash.com/photo-1558888401-3cc1de77652d?w=900" alt="Modern home entertainment">
+</div>
+
+<div class="col-md-6" data-aos="fade-left">
+<h2 class="fw-bold">Entertainment Meets Technology</h2>
+<p class="mt-3">TV World is a television shopping website concept designed to showcase popular television brands in one convenient destination.</p>
+<p>Our collection features Samsung, LG, Sony, TCL, Hisense, Panasonic and Xiaomi televisions.</p>
+<p>We aim to make television discovery easier with product specifications, brand information and special offers.</p>
+<button class="btn-main" onclick="showPage('products')">Explore Collection</button>
+</div>
+</div>
+</section>
+
+<section class="section-padding bg-white">
+<div class="row text-center g-4">
+<div class="col-md-4"><h2 class="text-info fw-bold">7+</h2><p>Popular Brands</p></div>
+<div class="col-md-4"><h2 class="text-info fw-bold">4K</h2><p>Ultra HD Technology</p></div>
+<div class="col-md-4"><h2 class="text-info fw-bold">100%</h2><p>Entertainment Focus</p></div>
+</div>
+</section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact" class="page">
+
+<section class="inner-hero">
+<h1>Contact Us</h1>
+<p>We are here to help with your television shopping questions</p>
+</section>
+
+<section class="section-padding">
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="contact-box">
+<i class="bi bi-geo-alt-fill text-info fs-1"></i>
+<h4 class="mt-3">Our Location</h4>
+<p>Bengaluru, Karnataka, India</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="contact-box">
+<i class="bi bi-envelope-fill text-info fs-1"></i>
+<h4 class="mt-3">Email Support</h4>
+<p>support@tvworld.example</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="contact-box">
+<i class="bi bi-headset text-info fs-1"></i>
+<h4 class="mt-3">Customer Service</h4>
+<p>Monday - Saturday</p>
+</div>
+</div>
+
+</div>
+
+<div class="row mt-5">
+<div class="col-lg-7 mx-auto">
+<div class="contact-box">
+<h3 class="fw-bold mb-4">Send Us a Message</h3>
+<form onsubmit="sendMessage(event)">
+<input class="form-control" placeholder="Your Name" required>
+<input class="form-control" type="email" placeholder="Email Address" required>
+<input class="form-control" placeholder="Subject" required>
+<textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+<button class="btn-main">Send Message</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="login" class="page">
+
+<section class="inner-hero">
+<h1>Welcome Back</h1>
+<p>Login to your TV World account</p>
+</section>
+
+<div class="form-container" data-aos="zoom-in">
+<h2><i class="bi bi-person-circle text-info"></i> Login</h2>
+<p>Access your account</p>
+
+<form onsubmit="loginUser(event)">
+<label>Email Address</label>
+<input type="email" class="form-control" id="loginEmail" placeholder="Enter your email" required>
+
+<label>Password</label>
+<input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required minlength="6">
+
+<div class="d-flex justify-content-between mb-3">
+<label><input type="checkbox"> Remember me</label>
+<a href="#signup" onclick="showPage('signup')">Create account</a>
+</div>
+
+<button class="btn-main w-100">Login Now</button>
+</form>
+
+<p class="mt-4">Don't have an account? <a href="#signup" onclick="showPage('signup')">Sign Up</a></p>
+</div>
+</div>
+
+<!-- SIGNUP PAGE -->
+<div id="signup" class="page">
+
+<section class="inner-hero">
+<h1>Create Your Account</h1>
+<p>Join TV World and explore premium televisions</p>
+</section>
+
+<div class="form-container" data-aos="zoom-in">
+<h2><i class="bi bi-person-plus text-info"></i> Sign Up</h2>
+<p>Create your new account</p>
+
+<form onsubmit="signupUser(event)">
+<label>Full Name</label>
+<input type="text" class="form-control" id="signupName" placeholder="Enter your full name" required>
+
+<label>Email Address</label>
+<input type="email" class="form-control" id="signupEmail" placeholder="Enter your email" required>
+
+<label>Password</label>
+<input type="password" class="form-control" id="signupPassword" placeholder="Create password" minlength="6" required>
+
+<label>Confirm Password</label>
+<input type="password" class="form-control" id="confirmPassword" placeholder="Confirm password" minlength="6" required>
+
+<div class="mb-3">
+<input type="checkbox" required> I agree to the terms and conditions
+</div>
+
+<button class="btn-main w-100">Create Account</button>
+</form>
+
+<p class="mt-4">Already have an account? <a href="#login" onclick="showPage('login')">Login</a></p>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="row g-4">
+
+<div class="col-md-4">
+<h4>TV<span class="text-info">WORLD</span></h4>
+<p class="mt-3">Discover the next generation of television technology with leading global brands.</p>
+<div class="social mt-3">
+<i class="bi bi-facebook"></i>
+<i class="bi bi-instagram"></i>
+<i class="bi bi-youtube"></i>
+<i class="bi bi-twitter-x"></i>
+</div>
+</div>
+
+<div class="col-md-2">
+<h5>Quick Links</h5>
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('products')">Products</a>
+<a onclick="showPage('brands')">Brands</a>
+<a onclick="showPage('deals')">Deals</a>
+</div>
+
+<div class="col-md-3">
+<h5>Customer Service</h5>
+<a onclick="showPage('contact')">Contact Us</a>
+<a onclick="showPage('about')">About Us</a>
+<a onclick="showPage('login')">Login</a>
+<a onclick="showPage('signup')">Register</a>
+</div>
+
+<div class="col-md-3">
+<h5>Our Brands</h5>
+<a onclick="showPage('brands')">Samsung</a>
+<a onclick="showPage('brands')">LG</a>
+<a onclick="showPage('brands')">Sony</a>
+<a onclick="showPage('brands')">TCL</a>
+</div>
+
+</div>
+
+<hr class="border-secondary mt-5">
+<p class="text-center mb-0">© 2026 TV World. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+AOS.init({
+duration:1000,
+once:true
+});
+
+// SEPARATE PAGE NAVIGATION
+function showPage(page){
+
+document.querySelectorAll('.page').forEach(function(p){
+p.classList.remove('active');
+});
+
+const selectedPage=document.getElementById(page);
+
+if(selectedPage){
+selectedPage.classList.add('active');
+}else{
+document.getElementById('home').classList.add('active');
+}
+
+window.scrollTo({top:0,behavior:'smooth'});
+
+history.replaceState(null,'','#'+page);
+
+const nav=document.getElementById('navMenu');
+const bsCollapse=bootstrap.Collapse.getInstance(nav);
+
+if(bsCollapse && window.innerWidth<992){
+bsCollapse.hide();
+}
+
+AOS.refresh();
+}
+
+// SUPPORT BROWSER BACK AND FORWARD
+function loadRoute(){
+const page=location.hash.replace('#','') || 'home';
+
+if(document.getElementById(page)){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(page).classList.add('active');
+}else{
+document.getElementById('home').classList.add('active');
+}
+}
+
+window.addEventListener('popstate',loadRoute);
+window.addEventListener('load',loadRoute);
+
+// SIGNUP VALIDATION
+function signupUser(event){
+event.preventDefault();
+
+const name=document.getElementById('signupName').value;
+const email=document.getElementById('signupEmail').value;
+const password=document.getElementById('signupPassword').value;
+const confirm=document.getElementById('confirmPassword').value;
+
+if(password!==confirm){
+alert('Passwords do not match!');
+return;
+}
+
+const user={
+name:name,
+email:email,
+password:password
+};
+
+let users=JSON.parse(localStorage.getItem('tvworldUsers') || '[]');
+
+if(users.some(u=>u.email.toLowerCase()===email.toLowerCase())){
+alert('This email is already registered!');
+return;
+}
+
+users.push(user);
+localStorage.setItem('tvworldUsers',JSON.stringify(users));
+
+alert('Account created successfully! Please login.');
+event.target.reset();
+showPage('login');
+}
+
+// LOGIN VALIDATION
+function loginUser(event){
+event.preventDefault();
+
+const email=document.getElementById('loginEmail').value;
+const password=document.getElementById('loginPassword').value;
+
+const users=JSON.parse(localStorage.getItem('tvworldUsers') || '[]');
+
+const found=users.find(u=>
+u.email.toLowerCase()===email.toLowerCase() &&
+u.password===password
+);
+
+if(found){
+alert('Welcome to TV World, '+found.name+'!');
+event.target.reset();
+showPage('home');
+}else{
+alert('Invalid email or password. Please sign up first.');
+}
+}
+
+// CONTACT FORM
+function sendMessage(event){
+event.preventDefault();
+alert('Thank you! Your message has been submitted in this demo.');
+event.target.reset();
+}
+</script>
+
+</body>
+</html>
